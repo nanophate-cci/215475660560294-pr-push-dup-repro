@@ -1,0 +1,30 @@
+version: 2.1
+
+jobs:
+  show-event:
+    docker:
+      - image: cimg/base:current
+    steps:
+      - checkout
+      - run:
+          name: Print pipeline context
+          command: |
+            echo "CIRCLE_BRANCH=${CIRCLE_BRANCH}"
+            echo "CIRCLE_SHA1=${CIRCLE_SHA1}"
+            echo "CIRCLE_PULL_REQUEST=${CIRCLE_PULL_REQUEST:-none}"
+
+workflows:
+  # Phase A (broken): uncomment to run on every pipeline regardless of event
+  always-run:
+    jobs:
+      - show-event
+
+  # Phase B (fixed): comment out always-run and use these instead
+  # pr-ci:
+  #   when: pipeline.event.name == "pull_request"
+  #   jobs:
+  #     - show-event
+  # main-ci:
+  #   when: pipeline.event.name == "push" and pipeline.git.branch == "main"
+  #   jobs:
+  #     - show-event
