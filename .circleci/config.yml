@@ -14,17 +14,7 @@ jobs:
             echo "CIRCLE_PULL_REQUEST=${CIRCLE_PULL_REQUEST:-none}"
 
 workflows:
-  # Phase A (broken): uncomment to run on every pipeline regardless of event
-  always-run:
+  build:
+    when: pipeline.event.name == "api" or (pipeline.event.name == "push" and pipeline.git.branch == "main") or (pipeline.event.name == "pull_request" and pipeline.event.github.pull_request.draft == false)
     jobs:
       - show-event
-
-  # Phase B (fixed): comment out always-run and use these instead
-  # pr-ci:
-  #   when: pipeline.event.name == "pull_request"
-  #   jobs:
-  #     - show-event
-  # main-ci:
-  #   when: pipeline.event.name == "push" and pipeline.git.branch == "main"
-  #   jobs:
-  #     - show-event
